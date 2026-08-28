@@ -4,6 +4,7 @@
 
 @push('frontend_style')
     @include('frontend.pages.common.style')
+    @include('frontend.pages.account.partials.order_table_styles')
     <style>
         .dashboard-summary-card {
             /* background: #fff; */
@@ -858,7 +859,7 @@
                                         class="theme-btn">View All <i class="fas fa-arrow-right"></i></a></div>
                             </div>
                             <div class="user-table table-responsive">
-                                <table class="table table-borderless text-nowrap">
+                                <table class="table table-borderless text-nowrap account-orders-table">
                                     <thead>
                                         <tr>
                                             <th>#Order No</th>
@@ -886,13 +887,24 @@
                                                 <td>{{ $order->created_at?->format('F j, Y') }}</td>
                                                 <td>{{ $order->currency ?? 'BDT' }}{{ number_format($order->amount, 2) }}
                                                 </td>
-                                                <td><span
-                                                        class="badge {{ $badgeClass }}">{{ $order->payment_status ? ucfirst($order->payment_status) : ucfirst($order->status) }}</span>
+                                                <td><span class="status-badge {{ $badgeClass }}">{{ $order->payment_status ? ucfirst($order->payment_status) : ucfirst($order->status) }}</span>
                                                 </td>
-                                                <td><a class="action-icon-btn"
-                                                        href="{{ route('course.order.details', $order->id) }}"
-                                                        aria-label="View order details"><i
-                                                            class="fa-solid fa-eye"></i></a></td>
+                                                <td>
+                                                    <div class="action-dropdown dropdown">
+                                                        <button class="action-icon-btn" type="button" data-bs-toggle="dropdown"
+                                                            aria-expanded="false" aria-label="Order actions" title="Order actions">
+                                                            <i class="fa-solid fa-ellipsis"></i>
+                                                        </button>
+                                                        <ul class="dropdown-menu dropdown-menu-end">
+                                                            <li>
+                                                                <a class="dropdown-item" href="{{ route('course.details', $order->course_id) }}"><i class="fa-solid fa-eye me-2"></i> View Course</a>
+                                                            </li>
+                                                            <li>
+                                                                <a class="dropdown-item" href="{{ route('course.order.details', $order->id) }}"><i class="fa-solid fa-file-lines me-2"></i> View Order Details</a>
+                                                            </li>
+                                                        </ul>
+                                                    </div>
+                                                </td>
                                             </tr>
                                         @empty <tr>
                                                 <td colspan="5" class="text-center">No orders found.</td>

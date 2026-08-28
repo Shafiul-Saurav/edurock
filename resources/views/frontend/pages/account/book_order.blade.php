@@ -4,6 +4,7 @@
 
 @push('frontend_style')
     @include('frontend.pages.common.style')
+    @include('frontend.pages.account.partials.order_table_styles')
     <style>
         .user-card {
             border: 1px solid #edf0f5;
@@ -87,7 +88,7 @@
                                 </a>
                             </div>
                             <div class="user-table table-responsive">
-                                <table class="table table-borderless table-hover align-middle text-nowrap">
+                                <table class="table table-borderless table-hover align-middle text-nowrap account-orders-table">
                                     <thead>
                                         <tr>
                                             <th>#Order No</th>
@@ -117,10 +118,11 @@
                                                 </td>
                                                 <td>{{ $order->created_at?->format('F j, Y') ?? optional($order->date)->format('F j, Y') }}</td>
                                                 <td>{{ $order->currency ?? 'BDT' }}{{ number_format($order->amount, 2) }}</td>
-                                                <td><span class="badge {{ $badgeClass }}">{{ $displayStatus }}</span></td>
+                                                <td><span class="status-badge {{ $badgeClass }}">{{ $displayStatus }}</span></td>
                                                 <td>
                                                     <div class="action-dropdown dropdown">
-                                                        <button class="action-icon-btn" type="button" data-bs-toggle="dropdown">
+                                                        <button class="action-icon-btn" type="button" data-bs-toggle="dropdown"
+                                                            aria-expanded="false" aria-label="Order actions" title="Order actions">
                                                             <i class="fa-solid fa-ellipsis"></i>
                                                         </button>
                                                         <ul class="dropdown-menu dropdown-menu-end" style="max-height: none !important; overflow: visible !important;">
