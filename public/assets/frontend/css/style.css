@@ -31,8 +31,8 @@
 	|
 	|
 	|___Section Styles
-	|	|___ Hero Banner 
-	|	|___ Education 
+	|	|___ Hero Banner
+	|	|___ Education
 	|	|___ Training
 	|	|___ About
 	|	|___ Popular
@@ -44,19 +44,19 @@
 	|	|___ Team
 	|
 	|___Page Styles
-	|	|___ Instructor 
-	|	|___ Blog 
-	|	|___ Course 
-	|	|___ Contact 
-	|	|___ Error 
-	|	|___ Breadcrumb 
+	|	|___ Instructor
+	|	|___ Blog
+	|	|___ Course
+	|	|___ Contact
+	|	|___ Error
+	|	|___ Breadcrumb
 	|
 	|___Footer Styles
-	|	|___ Footer 
+	|	|___ Footer
 	|	|___ Copyright
 	|
 	|___Light/Dark Styles
-	|	|___ Light/Dark 
+	|	|___ Light/Dark
 	|
 	|___ End Style Sheet Indexing
 
@@ -874,7 +874,7 @@ li {
 }
 
 /*****************************************************
-    37. Preloader CSS Here 
+    37. Preloader CSS Here
 ****************************/
 
 #back__preloader {
@@ -1322,6 +1322,76 @@ Header Area
     background-color: var(--primaryColor);
     color: var(--whiteColor);
     border-color: var(--primaryColor);
+}
+
+.headerarea__profile {
+    position: relative;
+}
+
+.headerarea__profile>a {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    border: 0;
+    padding: 0;
+    background: transparent;
+}
+
+.headerarea__profile>a:hover {
+    background: transparent;
+    border-color: transparent;
+}
+
+.headerarea__profile>a i {
+    font-size: 14px;
+}
+
+.headerarea__profile__submenu {
+    position: absolute;
+    top: 110%;
+    right: 0;
+    min-width: 170px;
+    margin: 0;
+    padding: 10px 0;
+    background-color: var(--whiteColor);
+    box-shadow: 0 0 50px 10px rgba(15, 157, 193, 0.1);
+    opacity: 0;
+    visibility: hidden;
+    z-index: 9999;
+    transition: 0.3s;
+    text-align: left;
+}
+
+.headerarea__profile:hover .headerarea__profile__submenu {
+    top: 100%;
+    opacity: 1;
+    visibility: visible;
+}
+
+.headerarea__profile__submenu li {
+    display: block;
+    margin: 0;
+}
+
+.headerarea__profile__submenu li a {
+    display: block;
+    padding: 9px 20px;
+    border: 0;
+    border-radius: 0;
+    color: var(--blackColor);
+    font-size: 14px;
+    text-align: left;
+}
+
+.headerarea__profile__submenu li a:hover {
+    background-color: var(--whitegrey1);
+    color: var(--primaryColor);
+}
+
+.headerarea__profile__submenu li hr {
+    margin: 6px 20px;
+    border: 0;
+    border-top: 1px solid var(--borderColor);
 }
 
 .headerarea__button a {
@@ -2083,6 +2153,24 @@ Mobile Menu
 
 .mobile-off-canvas-active .header-mobile-aside-wrap .mobile-curr-lang-wrap .single-mobile-curr-lang .lang-curr-dropdown ul li a:hover {
     color: var(--secondaryColor);
+}
+
+.mobile-off-canvas-active .header-mobile-aside-wrap .mobile-curr-lang-wrap .single-mobile-curr-lang .account-dropdown-active ul {
+    display: block;
+    width: 100%;
+}
+
+.mobile-off-canvas-active .header-mobile-aside-wrap .mobile-curr-lang-wrap .single-mobile-curr-lang .account-dropdown-active ul li {
+    display: block;
+    width: 100%;
+    padding-bottom: 10px;
+}
+
+.mobile-off-canvas-active .header-mobile-aside-wrap .mobile-curr-lang-wrap .single-mobile-curr-lang .account-dropdown-active ul li a {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    white-space: nowrap;
 }
 
 .mobile-off-canvas-active .header-mobile-aside-wrap .mobile-curr-lang-wrap .single-mobile-curr-lang:hover>a {

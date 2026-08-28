@@ -28,6 +28,110 @@
             font-size: 20px;
             font-weight: 700;
         }
+
+        .course-orders-table th:last-child,
+        .course-orders-table td:last-child {
+            text-align: right;
+        }
+
+        .course-orders-table .status-badge {
+            display: inline-flex;
+            align-items: center;
+            min-width: 88px;
+            justify-content: center;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            line-height: 1.2;
+            white-space: nowrap;
+        }
+
+        .course-orders-table .status-badge.badge-success {
+            background: #e8f8ef;
+            color: #16834b;
+        }
+
+        .course-orders-table .status-badge.badge-info {
+            background: #e8f4ff;
+            color: #1769aa;
+        }
+
+        .course-orders-table .status-badge.badge-danger {
+            background: #fff0f0;
+            color: #c53030;
+        }
+
+        .course-orders-table .status-badge.badge-primary {
+            background: #f0ecff;
+            color: #5b35d5;
+        }
+
+        .course-orders-table .action-dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .course-orders-table .action-icon-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            padding: 0;
+            border: 1px solid #e3e7ef;
+            border-radius: 8px;
+            background: transparent !important;
+            color: #5d6675;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .course-orders-table .action-icon-btn:hover,
+        .course-orders-table .action-icon-btn:focus {
+            border-color: #5b35d5;
+            background: transparent !important;
+            color: #5b35d5;
+            box-shadow: 0 0 0 3px rgba(91, 53, 213, 0.1);
+        }
+
+        .course-orders-table .action-dropdown .dropdown-menu {
+            display: none;
+            min-width: 210px;
+            margin-top: 8px;
+            padding: 8px;
+            border: 1px solid #edf0f5;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(25, 35, 55, 0.12);
+        }
+
+        .course-orders-table .action-dropdown .dropdown-menu.show {
+            display: block;
+        }
+
+        .course-orders-table .action-dropdown .dropdown-menu > li {
+            display: block !important;
+            width: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        .course-orders-table .action-dropdown .dropdown-item {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            padding: 9px 10px;
+            border-radius: 6px;
+            color: #273142;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .course-orders-table .action-dropdown .dropdown-item:hover {
+            background: #f5f2ff;
+            color: #5b35d5;
+        }
     </style>
 @endpush
 
@@ -87,7 +191,7 @@
                                 </a>
                             </div>
                             <div class="user-table table-responsive">
-                                <table class="table table-borderless table-hover align-middle text-nowrap">
+                                <table class="table table-borderless table-hover align-middle text-nowrap course-orders-table">
                                     <thead>
                                         <tr>
                                             <th>#Order No</th>
@@ -117,10 +221,11 @@
                                                 </td>
                                                 <td>{{ $order->created_at?->format('F j, Y') ?? optional($order->date)->format('F j, Y') }}</td>
                                                 <td>{{ $order->currency ?? 'BDT' }}{{ number_format($order->amount, 2) }}</td>
-                                                <td><span class="badge {{ $badgeClass }}">{{ $displayStatus }}</span></td>
+                                                <td><span class="status-badge {{ $badgeClass }}">{{ $displayStatus }}</span></td>
                                                 <td>
                                                     <div class="action-dropdown dropdown">
-                                                        <button class="action-icon-btn" type="button" data-bs-toggle="dropdown">
+                                                        <button class="action-icon-btn" type="button" data-bs-toggle="dropdown"
+                                                            aria-expanded="false" aria-label="Order actions" title="Order actions">
                                                             <i class="fa-solid fa-ellipsis"></i>
                                                         </button>
                                                         <ul class="dropdown-menu dropdown-menu-end" style="max-height: none !important; overflow: visible !important;">

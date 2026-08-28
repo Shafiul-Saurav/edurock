@@ -8,3 +8,16 @@
 <link rel="stylesheet" href="{{ asset('assets/frontend') }}/css/swiper-bundle.min.css">
 <link rel="stylesheet" href="{{ asset('assets/frontend') }}/css/style.css">
 <link rel="stylesheet" href="{{ asset('ijaboCropTool/ijaboCropTool.min.css') }}">
+
+<style>
+    /* .headerarea__login {
+        background: transparent !important;
+        border-radius: 50% !important;
+    } */
+    .headerarea__login a {
+        padding: 0;
+        border: 0;
+        background: transparent !important;
+        border-radius: 50% !important;
+    }
+</style>

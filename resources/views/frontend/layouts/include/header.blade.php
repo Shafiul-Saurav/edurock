@@ -1,4 +1,6 @@
 @php
+    $headerProfileImage = auth()->user()?->profile?->profileImage?->profile_image;
+
     $headerCategories = \App\Models\Category::where('is_active', 1)
         ->with([
             'subcategories' => function ($q) {
@@ -233,12 +235,43 @@
                             </div>
                         </div>
 
-                        <div class="headerarea__login">
-                            <a href="login.html"><i class="icofont-user-alt-5"></i></a>
-                        </div>
-                        <div class="headerarea__button">
-                            <a href="#">Get Start</a>
-                        </div>
+                        @guest('web')
+                            <div class="headerarea__login">
+                                <a href="{{ route('login') }}"><i class="icofont-user-alt-5"></i></a>
+                            </div>
+                            <div class="headerarea__button">
+                                <a href="{{ route('register') }}">Get Start</a>
+                            </div>
+                        @endguest
+
+                        @auth('web')
+                            <div class="headerarea__login headerarea__profile">
+                                <a href="{{ route('user.dashboard') }}">
+                                    <img id="headerProfileImage"
+                                        src="{{ $headerProfileImage ? asset($headerProfileImage) : asset('assets/frontend/img/testimonial/images.png') }}"
+                                        alt="{{ auth()->user()->name ?? 'User' }}"
+                                        style="width: 35px; height: 35px; border-radius: 50%; object-fit: cover;">
+                                    <i class="icofont-rounded-down"></i>
+                                </a>
+                                <ul class="headerarea__profile__submenu">
+                                    <li><a href="{{ route('user.dashboard') }}">Dashboard</a></li>
+                                    <li><a href="{{ route('personal.setting') }}">Profile</a></li>
+                                    <li><a href="{{ route('general.setting') }}">Settings</a></li>
+                                    <li>
+                                        <hr>
+                                    </li>
+                                    <li>
+                                        <a href="#"
+                                            onclick="event.preventDefault(); document.getElementById('frontendLogoutForm').submit();">
+                                            Logout
+                                        </a>
+                                        <form action="{{ route('user.logout') }}" id="frontendLogoutForm" method="POST">
+                                            @csrf
+                                        </form>
+                                    </li>
+                                </ul>
+                            </div>
+                        @endauth
                     </div>
                 </div>
             </div>

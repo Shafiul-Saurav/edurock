@@ -1,4 +1,6 @@
 @php
+    $headerProfileImage = auth()->user()?->profile?->profileImage?->profile_image;
+
     $headerCategories = $headerCategories ?? \App\Models\Category::where('is_active', 1)
         ->with([
             'subcategories' => function ($q) {
@@ -264,9 +266,33 @@
                 <a class="mobile-account-active" href="#">My Account <i class="icofont-thin-down"></i></a>
                 <div class="lang-curr-dropdown account-dropdown-active">
                     <ul>
-                        <li><a href="login.html">Login</a></li>
-                        <li><a href="login.html">/ Create Account</a></li>
-                        <li><a href="login.html">My Account</a></li>
+                        @guest('web')
+                            <li><a href="{{ route('login') }}">Login</a></li>
+                            <li><a href="{{ route('register') }}">Create Account</a></li>
+                        @endguest
+
+                        @auth('web')
+                            <li>
+                                <a href="{{ route('user.dashboard') }}">
+                                    <img src="{{ $headerProfileImage ? asset($headerProfileImage) : asset('assets/frontend/img/testimonial/images.png') }}"
+                                        alt="{{ auth()->user()->name ?? 'User' }}"
+                                        style="width: 30px; height: 30px; border-radius: 50%; object-fit: cover; margin-right: 8px;">
+                                    {{ auth()->user()->name ?? 'My Account' }}
+                                </a>
+                            </li>
+                            <li><a href="{{ route('user.dashboard') }}">Dashboard</a></li>
+                            <li><a href="{{ route('personal.setting') }}">Profile</a></li>
+                            <li><a href="{{ route('general.setting') }}">Settings</a></li>
+                            <li>
+                                <a href="#"
+                                    onclick="event.preventDefault(); document.getElementById('mobileFrontendLogoutForm').submit();">
+                                    Logout
+                                </a>
+                                <form action="{{ route('user.logout') }}" id="mobileFrontendLogoutForm" method="POST">
+                                    @csrf
+                                </form>
+                            </li>
+                        @endauth
                     </ul>
                 </div>
             </div>
